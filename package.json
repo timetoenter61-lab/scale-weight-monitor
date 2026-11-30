@@ -2,15 +2,12 @@
   "name": "scale-weight-monitor",
   "version": "1.0.0",
   "description": "Remote scale weight monitoring system",
-  "main": "src/worker.js",
-  "type": "module",
   "scripts": {
-    "dev": "wrangler dev",
-    "deploy": "wrangler deploy",
-    "preview": "wrangler deploy --dry-run"
+    "dev": "vercel dev",
+    "build": "echo 'No build step needed for Vercel Functions'"
   },
-  "dependencies": {},
-  "devDependencies": {
-    "wrangler": "^3.0.0"
-  }
+  "dependencies": {
+    "@upstash/redis": "^1.25.0"
+  },
+  "devDependencies": {}
 }
