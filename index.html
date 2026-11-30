@@ -107,6 +107,34 @@
     const csvContent = document.getElementById("csv-content");
     const rawReadings = [];
 
+    // Poll for data from server every second
+    setInterval(async () => {
+      try {
+        const response = await fetch('/api/latest');
+        const data = await response.json();
+        if (data.weight && data.unit) {
+          processScaleData(data.weight, data.unit);
+        }
+      } catch (err) {
+        console.error('Error fetching scale data:', err);
+      }
+    }, 1000);
+
+    function processScaleData(weight, unit) {
+      saveStatus.textContent = "";
+      const rawLine = `${weight} ${unit}`;
+      
+      rawReadings.push(rawLine);
+      if (rawReadings.length > 30) rawReadings.shift();
+      rawConsole.textContent = rawReadings.join("\n");
+      rawConsole.scrollTop = rawConsole.scrollHeight;
+
+      weightDisplay.textContent = weight;
+      unitDisplay.textContent = unit;
+      saveBtn.disabled = false;
+      transferStatus.textContent = "Reading received from the scale.";
+    }
+
     window.onScaleDataReceived = function (value, rawAscii) {
       saveStatus.textContent = "";
       if (typeof rawAscii !== "string" || !rawAscii.trim()) {
