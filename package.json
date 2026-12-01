@@ -4,7 +4,7 @@
   "description": "Remote scale weight monitoring system",
   "scripts": {
     "dev": "vercel dev",
-    "build": "echo 'No build step needed for Vercel Functions'"
+    "build": "node -e \"const fs = require('fs'); fs.mkdirSync('public', { recursive: true }); for (const file of ['index.html', 'service-worker.js']) fs.copyFileSync(file, 'public/' + file);\""
   },
   "dependencies": {
     "@upstash/redis": "^1.25.0"
