@@ -1,0 +1,37 @@
+# Quick Reference: Adding Credentials to Vercel
+
+## The Two Variables You Need to Add
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│ VARIABLE 1: UPSTASH_REDIS_REST_URL                         │
+├─────────────────────────────────────────────────────────────┤
+│ Value: https://your-database-name.upstash.io               │
+│ (Get from Upstash Console → Your DB → REST API tab)        │
+└─────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────┐
+│ VARIABLE 2: UPSTASH_REDIS_REST_TOKEN                       │
+├─────────────────────────────────────────────────────────────┤
+│ Value: sk_live_a12... (your actual token)                  │
+│ (Get from Upstash Console → Your DB → REST API tab)        │
+└─────────────────────────────────────────────────────────────┘
+```
+
+## Vercel Path
+```
+vercel.com 
+  → Your Project (scale-weight-monitor)
+    → Settings
+      → Environment Variables
+        → Add these two ↑
+```
+
+## After Adding
+✅ Vercel automatically redeploys
+✅ Wait 1-2 minutes for new deployment
+✅ Test: curl https://www.kineticmeasure.net/api/latest
+
+## Status Check
+Your credentials start with: `sk_live_a12...` ✓
+You have the token, now you need the REST URL from Upstash
